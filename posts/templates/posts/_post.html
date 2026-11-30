@@ -1,0 +1,23 @@
+{% load blog_tags %}
+
+<article>
+    <h2>{{ post.title }}</h2>
+
+    <p>
+        {{ post.author }},
+        {{ post.created_at|date:"d.m.Y" }},
+        {{ post.text|read_time }}
+    </p>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" width="300" alt="{{ post.title }}">
+    {% endif %}
+
+    <p>{{ post.text }}</p>
+
+    {% with comments_total=post.comments.count %}
+        <a href="{% url 'posts:comments' post.id %}">
+            Комментарии: {{ comments_total }}
+        </a>
+    {% endwith %}
+</article>

@@ -1,0 +1,28 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+
+    {% include 'posts/_post.html' %}
+
+    <h3>Комментарии</h3>
+
+    {% for comment in post.comments.all %}
+        <p>
+            <b>{{ comment.name }}</b>,
+            {{ comment.created_at|date:"d.m.Y H:i" }}
+            <br>
+            {{ comment.text }}
+        </p>
+    {% empty %}
+        <p>Комментариев пока нет.</p>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+
+{% endblock %}

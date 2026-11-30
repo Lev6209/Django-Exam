@@ -1,0 +1,29 @@
+{% extends 'posts/base.html' %}
+{% load blog_tags %}
+
+{% block content %}
+
+    {% posts_count as posts_total %}
+
+    <p>Всего публикаций: {{ posts_total }}</p>
+
+    {% if user.is_authenticated %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Опубликовать</button>
+        </form>
+    {% else %}
+        <p>
+            <a href="/admin/login/?next=/posts/">Войдите</a>,
+            чтобы написать публикацию.
+        </p>
+    {% endif %}
+
+    {% for post in posts %}
+        {% include 'posts/_post.html' %}
+    {% empty %}
+        <p>Публикаций пока нет.</p>
+    {% endfor %}
+
+{% endblock %}
